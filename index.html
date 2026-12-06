@@ -1,251 +1,222 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para minha dengosa 💗</title>
+<title>Nosso Mundinho 💗</title>
+
 <style>
-:root{--pink:#ff8fc8;--deep:#111a50;--blue:#172d72}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;color:#fff;background:#111a50;overflow-x:hidden}
-button{font:inherit;cursor:pointer;border:0}
-.screen{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;padding:28px 18px;overflow:hidden}
-#intro{background:radial-gradient(ellipse at 50% 45%,#283f91,#17265f 42%,#080d2b)}
-#intro:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 75% 24%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 88% 73%,#fff 50%,transparent 60%);background-size:260px 220px}
-.intro-content{z-index:1;text-align:center;width:min(100%,650px)}
-.intro-content h1{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:normal}
-.intro-content p{color:#dce5ff;font-family:Arial}
-#bearButton{background:transparent;padding:0;display:block;margin:auto;filter:drop-shadow(0 18px 24px #050a2c88);transition:transform .25s}
-#bearButton:hover{transform:scale(1.035)}
-.bear{width:min(82vw,470px);height:auto;display:block}
-.bear .arm{transform-box:fill-box;transform-origin:center;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
-.bear.hug .arm.left{transform:rotate(-58deg) translate(22px,-7px)}
-.bear.hug .arm.right{transform:rotate(58deg) translate(-22px,-7px)}
-#bearSpeech{min-height:34px;font-size:clamp(1.2rem,4vw,1.7rem);color:#ffd5ec}
-.hint{font:13px Arial;color:#cbd6ff}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:white;
+ text-align:center;
+ background:#111b50;
+}
+section{
+ min-height:100vh;
+ padding:35px 20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
 .hidden{display:none!important}
-#story{background:linear-gradient(115deg,#f7a5d0 0 49.8%,#17265f 50% 100%);align-items:stretch}
-.story-wrap{width:min(100%,1000px);margin:auto;position:relative;z-index:1;padding:26px 0 46px}
-.story-title{text-align:center;color:#fff;font-size:clamp(1.8rem,5vw,2.8rem);text-shadow:0 3px 12px #8c3c79}
-.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
-.panel{border:1px solid #ffffff70;border-radius:26px;padding:20px;background:#ffffff20;backdrop-filter:blur(8px);box-shadow:0 14px 40px #07103a30;min-width:0}
-.photo-frame{height:clamp(230px,42vw,390px);border:3px solid #fff;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#f8c4e2,#1e347d);display:flex;align-items:center;justify-content:center;position:relative}
-.photo-frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.photo-placeholder{padding:20px;text-align:center;color:#fff;font:15px Arial;text-shadow:0 2px 6px #333}
-.photo-placeholder span{font-size:42px;display:block;margin-bottom:10px}
-.story-text{font-size:clamp(1rem,2.1vw,1.2rem);line-height:1.65;white-space:pre-line;color:#fff;text-shadow:0 1px 5px #24102c66}
-.music-label{font:13px Arial;color:#fff;margin:12px 0;text-align:center}
-.music-frame{width:100%;height:78px;border:0;border-radius:14px;margin-top:10px}
-#arrival .photo-frame{height:clamp(250px,42vw,390px)}
-#arrival .maria{animation:enter .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes enter{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
-.push-note{font:italic 14px Arial;text-align:center;color:#fff}
-.next-area{text-align:center;margin:28px 0}
-.next-area p{font-size:clamp(1.25rem,4vw,1.8rem);color:#fff}
-.cta{padding:14px 26px;border-radius:999px;background:#ffeff8;color:#a52e70;font:bold 16px Arial;box-shadow:0 7px 20px #4b174c44}
-.cta.green{background:#37d47a;color:#073d26;box-shadow:0 0 24px #7dffb0}
-#final{background:radial-gradient(circle at 50% 35%,#a34b91,#5c2d81 38%,#1b205e)}
-#final:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffd4ee 2px,transparent 2.5px);background-size:42px 42px,95px 95px;opacity:.5}
-.float{position:absolute;color:#ffd0ed;animation:float 7s ease-in-out infinite;opacity:.7}
-@keyframes float{0%,100%{transform:translateY(15px)}50%{transform:translateY(-25px)}}
-.final-wrap{z-index:1;width:min(100%,850px);text-align:center}
-.final-wrap .photo-frame{max-width:570px;margin:0 auto 22px;height:clamp(250px,50vw,440px)}
-.final-wrap .story-text{max-width:780px;margin:0 auto}
-.endline{font-size:clamp(1.3rem,4vw,2rem);color:#ffe1f2;margin-top:26px}
-footer{text-align:center;padding:20px;background:#111a50;color:#cbd6ff;font:12px Arial}
-@media(max-width:680px){
-.story-grid{grid-template-columns:1fr}
-.panel{padding:15px}
-#story{background:linear-gradient(160deg,#f7a5d0 0 48%,#17265f 48% 100%)}
-.photo-frame{height:300px}
-.story-text{line-height:1.55}
+
+button{
+ padding:15px 30px;
+ border:0;
+ border-radius:30px;
+ background:#ff8fc8;
+ color:#76234e;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:25px;
+ box-shadow:0 5px 20px #0003;
+}
+button:hover{transform:scale(1.05)}
+img{
+ width:min(90%,400px);
+ height:380px;
+ object-fit:cover;
+ border-radius:25px;
+ border:4px solid white;
+ box-shadow:0 8px 30px #0005;
+}
+h1{font-size:clamp(28px,5vw,43px)}
+p{
+ max-width:800px;
+ font-size:19px;
+ line-height:1.7;
+ white-space:pre-line;
+}
+#inicio{
+ background:radial-gradient(circle,#344c9c,#090f30);
+}
+#inicio svg{width:min(90%,400px)}
+#minha{background:linear-gradient(135deg,#f59aca,#243d8d)}
+#dela{background:linear-gradient(135deg,#f8a6d1,#263c83)}
+#casal{
+ background:radial-gradient(circle,#a64c92,#38235f,#101846);
+}
+.music{
+ width:min(100%,400px);
+ height:80px;
+ border:0;
+ margin:20px 0;
+ border-radius:15px;
 }
 </style>
 </head>
+
 <body>
 
-<section class="screen" id="intro">
-<div class="intro-content">
-<h1>Um abraço só seu, meu amor 💗</h1>
-<p>Tem um ursinho aqui querendo te encontrar...</p>
+<!-- ABERTURA -->
+<section id="inicio">
+<h1>Um abraço para você, meu amor 💗</h1>
+<p>Tem um ursinho querendo te encontrar...</p>
 
-<button id="bearButton" aria-label="Abraçar o ursinho">
-<svg class="bear" id="bear" viewBox="0 0 500 500">
-<defs>
-<linearGradient id="fur" x2=".8" y2="1">
-<stop stop-color="#dca879"/>
-<stop offset="1" stop-color="#9b603e"/>
-</linearGradient>
-<linearGradient id="belly" x2="0" y2="1">
-<stop stop-color="#f8dfc4"/>
-<stop offset="1" stop-color="#e8bd98"/>
-</linearGradient>
-</defs>
+<button id="urso" onclick="abracar()"
+style="background:none;box-shadow:none;padding:0">
 
-<ellipse cx="250" cy="448" rx="135" ry="22" fill="#060c2b" opacity=".35"/>
-<circle cx="130" cy="105" r="62" fill="url(#fur)"/>
-<circle cx="370" cy="105" r="62" fill="url(#fur)"/>
-<circle cx="130" cy="105" r="32" fill="#efc4ad"/>
-<circle cx="370" cy="105" r="32" fill="#efc4ad"/>
+<svg id="bear" viewBox="0 0 400 400">
+<ellipse cx="200" cy="350" rx="120" ry="20" fill="#0004"/>
+<circle cx="100" cy="85" r="48" fill="#bd8056"/>
+<circle cx="300" cy="85" r="48" fill="#bd8056"/>
+<circle cx="100" cy="85" r="25" fill="#edc2aa"/>
+<circle cx="300" cy="85" r="25" fill="#edc2aa"/>
 
-<ellipse cx="250" cy="325" rx="158" ry="145" fill="url(#fur)"/>
-<ellipse cx="250" cy="350" rx="88" ry="91" fill="url(#belly)"/>
+<ellipse cx="200" cy="260" rx="125" ry="125" fill="#bd8056"/>
+<ellipse cx="200" cy="280" rx="75" ry="80" fill="#f1d4b8"/>
 
-<g class="arm left">
-<ellipse cx="105" cy="270" rx="55" ry="105" transform="rotate(35 105 270)" fill="url(#fur)"/>
-<circle cx="72" cy="340" r="43" fill="#c78e64"/>
-</g>
-<g class="arm right">
-<ellipse cx="395" cy="270" rx="55" ry="105" transform="rotate(-35 395 270)" fill="url(#fur)"/>
-<circle cx="428" cy="340" r="43" fill="#c78e64"/>
+<g id="arms">
+<ellipse cx="65" cy="245" rx="42" ry="90"
+transform="rotate(35 65 245)" fill="#bd8056"/>
+<ellipse cx="335" cy="245" rx="42" ry="90"
+transform="rotate(-35 335 245)" fill="#bd8056"/>
 </g>
 
-<circle cx="250" cy="190" r="128" fill="url(#fur)"/>
-<ellipse cx="250" cy="235" rx="78" ry="57" fill="#f2d4b9"/>
-<ellipse cx="250" cy="218" rx="22" ry="15" fill="#4b2a25"/>
-<path d="M229 244 Q250 266 271 244" fill="none" stroke="#704136" stroke-width="7" stroke-linecap="round"/>
-<ellipse cx="198" cy="222" rx="17" ry="10" fill="#ef9a9c" opacity=".7"/>
-<ellipse cx="302" cy="222" rx="17" ry="10" fill="#ef9a9c" opacity=".7"/>
-<ellipse cx="210" cy="180" rx="10" ry="15" fill="#2c2020"/>
-<ellipse cx="290" cy="180" rx="10" ry="15" fill="#2c2020"/>
+<circle cx="200" cy="155" r="105" fill="#bd8056"/>
+<ellipse cx="200" cy="190" rx="65" ry="45" fill="#f1d4b8"/>
+<ellipse cx="200" cy="180" rx="18" ry="13" fill="#40251e"/>
+<ellipse cx="165" cy="145" rx="8" ry="12" fill="#241817"/>
+<ellipse cx="235" cy="145" rx="8" ry="12" fill="#241817"/>
+<path d="M180 210 Q200 230 220 210"
+fill="none" stroke="#704136" stroke-width="5"/>
 
-<!-- Lacinho rosa no pescoço -->
-<path d="M242 285 C190 246 177 302 242 322 C250 313 250 295 242 285Z" fill="#ff8fc8" stroke="#ffd5eb" stroke-width="5"/>
-<path d="M258 285 C310 246 323 302 258 322 C250 313 250 295 258 285Z" fill="#ff8fc8" stroke="#ffd5eb" stroke-width="5"/>
-<circle cx="250" cy="303" r="15" fill="#ffb5d9" stroke="#fff0f8" stroke-width="4"/>
-
-<path d="M200 400 Q250 420 300 400" fill="none" stroke="#8b563b" stroke-width="5" opacity=".5"/>
+<!-- LACINHO ROSA NO PESCOÇO -->
+<path d="M190 245 Q140 210 150 260 Q165 280 195 255Z"
+fill="#ff83c2" stroke="white" stroke-width="3"/>
+<path d="M210 245 Q260 210 250 260 Q235 280 205 255Z"
+fill="#ff83c2" stroke="white" stroke-width="3"/>
+<circle cx="200" cy="252" r="12" fill="#ffb4dc"/>
 </svg>
 </button>
 
-<div id="bearSpeech"></div>
-<div class="hint" id="bearHint">Clique no ursinho para ganhar um abraço 🧸</div>
-</div>
+<h2 id="fala"></h2>
+<p>Clique no ursinho para receber um abraço 🧸</p>
 </section>
 
-<main id="story" class="screen hidden">
-<div class="story-wrap">
-<h2 class="story-title">Tudo começou antes de você... 💗</h2>
+<!-- MINHA PARTE -->
+<section id="minha" class="hidden">
+<h1>Primeiro, um pouquinho de mim 💙</h1>
 
-<div class="story-grid">
-<article class="panel">
-<div class="photo-frame">
-<div class="photo-placeholder"><span>📸</span>Coloque aqui sua foto<br>foto_luiz.jpg</div>
-<img src="foto_luiz.jpg" alt="Foto do Luiz" onerror="this.style.display='none'">
-</div>
-<p class="music-label">A música que me acompanhava antes de você</p>
-<iframe class="music-frame" id="music1" allow="autoplay; encrypted-media; picture-in-picture"></iframe>
-</article>
+<img src="foto_luiz.jpg" alt="Luiz">
 
-<article class="panel">
-<p class="story-text">Essa era a musica que basicamente eu vivia, antes de você aparecer, ouvia todos os dias na solidão sem amigos e confiança e verdadeiramente so fazia ficar sozinho mesmo e até que gostava mas sabia que faltava o AMOR DA MINHA VIDA APARECER, bom, kkkkkk, um belo dia ela apareceu</p>
-</article>
-</div>
+<iframe class="music" id="musica1"
+allow="autoplay; encrypted-media"></iframe>
 
-<div class="story-grid" id="arrival" style="margin-top:24px">
-<article class="panel">
-<div class="photo-frame">
-<div class="photo-placeholder"><span>💗</span>Aqui entra a foto dela<br>foto_maria.jpg</div>
-<img class="maria" src="foto_maria.jpg" alt="Foto da Maria" onerror="this.style.display='none'">
-</div>
-<p class="push-note">Chegou chegando e ainda me empurrou pra fora de cena KKKKK 💞</p>
-<p class="music-label">E aí a trilha sonora mudou...</p>
-<iframe class="music-frame" id="music2" allow="autoplay; encrypted-media; picture-in-picture"></iframe>
-</article>
+<p>
+Essa era a musica que basicamente eu vivia, antes de você aparecer, ouvia todos os dias na solidão sem amigos e confiança e verdadeiramente so fazia ficar sozinho mesmo e até que gostava mas sabia que faltava o AMOR DA MINHA VIDA APARECER, bom, kkkkkk, um belo dia ela apareceu
+</p>
 
-<article class="panel">
-<p class="story-text">E botou pra lenhar na minha vida, mandando em tudo tendeu, fazendo eu feliz apenas no olhar, me acalmando apenas no falar e no olhar penetrante. falando de um jeito que kkkkkk sempre me vence mesmo, com uma voz doce e maravilhosa, com um jeito espetacular de mulher posturada e responsavel, tão saborosa, linda, perfeita, atraente de mais e fofinha que nem uma ovelha não melhor que nem uma gatinha branca de lacinho rosa do jeito que eu gosto me deixando piradão, apesar que as vezes ne é uma raposa assim e outras vezes uma loba bem saborosa brava ou estressada sua boca me chamando kakakakak. sua boca linda e macia e carnuda que eu fico olhando e querendo saborear kakakaakaka. Mas falando serio,você foi a melhor coisa que me aconteceu serio mesmo, foi uma das coisas que esse ano fez ser melhor so com apenas ter você aqui comigo, uma mulherona mesmo serio, todo respeito mesmo amor as vezes sei que você pensa "ah mas eu to feia" mas ser sincero nunca te vi feia. Sempre te vi linda, perfeita, maravilhosa e todo respeito GOSTOSA mesmo e muito, agradeço a Deus por ser completa, as vezes acho assim que quem perdeu você se fuderam pq eu peguei você e fica pra mim só ninguém tasca kakakakakakaka. apenas MINHA TODA MINHAAAAAAAA. TE AMO AMOOOOOOOR CURTA A MUSICA</p>
-</article>
-</div>
-
-<div class="next-area">
-<p id="curiosity">MATE SUA CURIOSIDADE AMOR 👀💗</p>
-<button class="cta" id="curiosityBtn">Clica aqui, minha dengosa</button>
-</div>
-</div>
-</main>
-
-<section class="screen hidden" id="final">
-<span class="float" style="top:8%;left:8%;font-size:38px">♡</span>
-<span class="float" style="top:18%;right:10%;font-size:52px">✦</span>
-<span class="float" style="bottom:12%;left:12%;font-size:48px">♥</span>
-<span class="float" style="bottom:18%;right:8%;font-size:35px">♡</span>
-
-<div class="final-wrap">
-<h2 class="story-title">Meu lugar favorito é ao seu lado ✨</h2>
-
-<div class="photo-frame">
-<div class="photo-placeholder"><span>📸</span>Foto de vocês dois<br>foto_casal.jpg</div>
-<img src="foto_casal.jpg" alt="Foto do casal" onerror="this.style.display='none'">
-</div>
-
-<iframe class="music-frame" id="music3" allow="autoplay; encrypted-media; picture-in-picture"></iframe>
-
-<p class="story-text">Para finalizar, devo falar que somos bonitos juntos. uma namorada dos meus sonhos em que também acordo e pedi a DEUS "Deus por favor, faz com que apareça a mulher certa pra mim e quando for a mulher certa que o senhor me manda um sinal seja uma vontade forte de chegar e falar com ela" e assim DEUS realizou meu sonho e minha oração foi respondida em 16|12|2026 e até então se tornamos um casal mais lindo e perfeito, e hoje levo na risca meu relacionamento com minha namorada mais perfeita e completa deste mundo, onde eu nem sei viver sem e nem vou querer outra a não ser você vida. Hoje e sempre TE AMAREI PRO RESTO DA MINHA VIDA MINHA DENGOSA</p>
-
-<p class="endline">FIM AMOR DO SEU URSINHO DELICIOSO TODO SEU KKKKKK 💗🧸</p>
-</div>
+<button onclick="irPara('dela')">
+Agora quero conhecer a próxima parte 💗
+</button>
 </section>
 
-<footer>Feito com muito amor pelo seu ursinho Dimitri 💗</footer>
+<!-- PARTE DELA -->
+<section id="dela" class="hidden">
+<h1>E então apareceu ela... 💗</h1>
+
+<img src="foto_maria.jpg" alt="Maria">
+
+<iframe class="music" id="musica2"
+allow="autoplay; encrypted-media"></iframe>
+
+<p>
+E botou pra lenhar na minha vida, mandando em tudo tendeu, fazendo eu feliz apenas no olhar, me acalmando apenas no falar e no olhar penetrante. falando de um jeito que kkkkkk sempre me vence mesmo, com uma voz doce e maravilhosa, com um jeito espetacular de mulher posturada e responsavel, tão saborosa, linda, perfeita, atraente de mais e fofinha que nem uma ovelha não melhor que nem uma gatinha branca de lacinho rosa do jeito que eu gosto me deixando piradão, apesar que as vezes ne é uma raposa assim e outras vezes uma loba bem saborosa brava ou estressada sua boca me chamando kakakakak. sua boca linda e macia e carnuda que eu fico olhando e querendo saborear kakakaakaka.
+
+Mas falando serio,você foi a melhor coisa que me aconteceu serio mesmo, foi uma das coisas que esse ano fez ser melhor so com apenas ter você aqui comigo, uma mulherona mesmo serio, todo respeito mesmo amor as vezes sei que você pensa "ah mas eu to feia" mas ser sincero nunca te vi feia. Sempre te vi linda, perfeita, maravilhosa e todo respeito GOSTOSA mesmo e muito, agradeço a Deus por ser completa, as vezes acho assim que quem perdeu você se fuderam pq eu peguei você e fica pra mim só ninguém tasca kakakakakakaka. apenas MINHA TODA MINHAAAAAAAA. TE AMO AMOOOOOOOR CURTA A MUSICA
+</p>
+
+<h2>MATE SUA CURIOSIDADE AMOR 👀</h2>
+
+<button onclick="irPara('casal')">
+Vamos lá, sapeca 💚
+</button>
+</section>
+
+<!-- NOSSA PARTE -->
+<section id="casal" class="hidden">
+<h1>Agora, nós dois! 💗</h1>
+
+<img src="foto_casal.jpg" alt="Luiz e Maria">
+
+<iframe class="music" id="musica3"
+allow="autoplay; encrypted-media"></iframe>
+
+<p>
+Para finalizar, devo falar que somos bonitos juntos. uma namorada dos meus sonhos em que também acordo e pedi a DEUS "Deus por favor, faz com que apareça a mulher certa pra mim e quando for a mulher certa que o senhor me manda um sinal seja uma vontade forte de chegar e falar com ela" e assim DEUS realizou meu sonho e minha oração foi respondida em 16|12|2026 e até então se tornamos um casal mais lindo e perfeito, e hoje levo na risca meu relacionamento com minha namorada mais perfeita e completa deste mundo, onde eu nem sei viver sem e nem vou querer outra a não ser você vida. Hoje e sempre TE AMAREI PRO RESTO DA MINHA VIDA MINHA DENGOSA
+</p>
+
+<h2>FIM AMOR DO SEU URSINHO DELICIOSO TODO SEU KKKKKK 💗🧸</h2>
+</section>
 
 <script>
-const videos = {
-primeira: "GX8Hg6kWQYI",
-segunda: "obSQNLa1LxM",
-final: "casdq7FlO4g"
-};
+function abracar(){
+ document.getElementById("arms").style.transform="scale(0.5)";
+ document.getElementById("arms").style.transformOrigin="center";
+ document.getElementById("arms").style.transition="1s";
+ document.getElementById("fala").innerText=
+ "Sou Dimitri, seu ursinho! 🧸💗";
 
-function playMusic(id, video) {
-  document.getElementById(id).src =
-    `https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0&playsinline=1`;
+ if(navigator.vibrate) navigator.vibrate([150,80,200]);
+
+ if("speechSynthesis" in window){
+  let voz=new SpeechSynthesisUtterance(
+   "Sou Dimitri, seu ursinho!"
+  );
+  voz.lang="pt-BR";
+  speechSynthesis.speak(voz);
+ }
+
+ setTimeout(()=>{
+  irPara("minha");
+  tocar("musica1","GX8Hg6kWQYI");
+ },1800);
 }
 
-let started = false;
+function irPara(id){
+ document.querySelectorAll("section").forEach(s=>{
+  s.classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo(0,0);
 
-document.getElementById("bearButton").addEventListener("click", () => {
-  if (started) return;
-  started = true;
+ if(id==="dela") tocar("musica2","obSQNLa1LxM");
+ if(id==="casal") tocar("musica3","casdq7FlO4g");
+}
 
-  document.getElementById("bear").classList.add("hug");
-  document.getElementById("bearSpeech").textContent =
-    "Sou Dimitri, seu ursinho! 🧸💗";
-  document.getElementById("bearHint").textContent =
-    "Um abraço bem apertado, só seu!";
-
-  if (navigator.vibrate) navigator.vibrate([120,70,180]);
-
-  if ("speechSynthesis" in window) {
-    const msg = new SpeechSynthesisUtterance("Sou Dimitri, seu ursinho!");
-    msg.lang = "pt-BR";
-    msg.rate = .9;
-    window.speechSynthesis.speak(msg);
-  }
-
-  setTimeout(() => {
-    document.getElementById("intro").classList.add("hidden");
-    document.getElementById("story").classList.remove("hidden");
-    playMusic("music1", videos.primeira);
-    document.getElementById("story").scrollIntoView({behavior:"smooth"});
-  }, 1900);
-});
-
-document.getElementById("curiosityBtn").addEventListener("click", () => {
-  const btn = document.getElementById("curiosityBtn");
-  btn.classList.add("green");
-  btn.textContent = "Vamos lá, sapeca 💚";
-  document.getElementById("curiosity").textContent =
-    "EU TE AMO, MINHA CURIOSA! 💗";
-
-  playMusic("music2", videos.segunda);
-
-  setTimeout(() => {
-    document.getElementById("story").classList.add("hidden");
-    document.getElementById("final").classList.remove("hidden");
-    playMusic("music3", videos.final);
-    document.getElementById("final").scrollIntoView({behavior:"smooth"});
-  }, 900);
-});
+function tocar(id,video){
+ document.getElementById(id).src=
+ "https://www.youtube-nocookie.com/embed/"+video+
+ "?autoplay=1&rel=0&playsinline=1";
+}
 </script>
+
 </body>
 </html>
