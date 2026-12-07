@@ -81,33 +81,62 @@ p{
 }
 
 .music-box{
- width:min(100%,360px);
+ width:min(100%,400px);
+ min-height:190px;
  margin:20px auto;
- padding:15px;
+ padding:20px;
  background:#ffffff25;
- border:1px solid #ffffff55;
- border-radius:20px;
+ border:1px solid #ffffff65;
+ border-radius:22px;
  backdrop-filter:blur(8px);
+ box-shadow:0 8px 25px #0003;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
 }
 
 .music-box p{
- font-size:15px;
- margin:0 0 10px;
+ font-size:16px;
+ margin:0 0 15px;
 }
 
-.music-player{
- width:100%;
- height:200px;
- border:0;
- border-radius:15px;
- pointer-events:none;
- background:#111;
+.music-title{
+ font-size:17px;
+ font-weight:bold;
+ margin-bottom:8px;
+}
+
+.music-subtitle{
+ font:13px Arial,sans-serif;
+ opacity:.9;
+ margin-top:12px;
+}
+
+.play-button{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ background:#fff0f8;
+ color:#a52e70;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:27px;
+ margin:12px auto;
+ padding:0;
+ border:3px solid white;
+ box-shadow:0 0 22px #ff9ed0;
+}
+
+.play-button:hover{
+ transform:scale(1.12);
+ background:white;
 }
 
 .music-status{
  font:13px Arial,sans-serif;
- color:#fff;
- margin-top:8px;
+ color:white;
 }
 
 .next-button{
@@ -125,6 +154,7 @@ p{
  img{height:320px}
  p{font-size:17px}
  h1{font-size:30px}
+ .music-box{min-height:190px}
 }
 </style>
 </head>
@@ -141,7 +171,7 @@ p{
 <button id="urso" onclick="abracar()"
 style="background:none;box-shadow:none;padding:0">
 
-<svg id="bear" viewBox="0 0 400 400">
+<svg viewBox="0 0 400 400">
 
 <ellipse cx="200" cy="350" rx="120" ry="20" fill="#0004"/>
 
@@ -175,7 +205,6 @@ transform="rotate(-35 335 245)" fill="#bd8056"/>
 <path d="M180 210 Q200 230 220 210"
 fill="none" stroke="#704136" stroke-width="5"/>
 
-<!-- LACINHO ROSA -->
 <path d="M190 245 Q140 210 150 260 Q165 280 195 255Z"
 fill="#ff83c2" stroke="white" stroke-width="3"/>
 
@@ -202,12 +231,17 @@ fill="#ff83c2" stroke="white" stroke-width="3"/>
 <img src="foto_luiz.jpg" alt="Luiz">
 
 <div class="music-box">
-<p>♫ Nossa primeira música</p>
-<iframe id="player" class="music-player"
-allow="autoplay; encrypted-media"
-title="Música do Luiz">
-</iframe>
-<div class="music-status">♪ Tocando para você, amor 💗</div>
+
+<div class="music-title">♫ Nossa primeira música</div>
+
+<p>Uma música que fez parte da minha história...</p>
+
+<button class="play-button" onclick="alternarMusica(this)">
+▶
+</button>
+
+<div class="music-status">Toque para ouvir 💗</div>
+
 </div>
 
 <p>
@@ -229,12 +263,17 @@ Agora quero conhecer a próxima parte 💗
 <img src="foto_maria.jpg" alt="Maria">
 
 <div class="music-box">
-<p>♫ Agora a música é sua, minha princesa</p>
-<iframe id="player" class="music-player"
-allow="autoplay; encrypted-media"
-title="Música da Maria">
-</iframe>
-<div class="music-status">♪ Essa é para você, minha dengosa 💕</div>
+
+<div class="music-title">♫ Agora a música é sua</div>
+
+<p>Essa é para minha princesa 💕</p>
+
+<button class="play-button" onclick="alternarMusica(this)">
+▶
+</button>
+
+<div class="music-status">Toque para ouvir 💗</div>
+
 </div>
 
 <p>
@@ -260,12 +299,17 @@ Vamos lá, sapeca 💚
 <img src="foto_casal.jpg" alt="Luiz e Maria">
 
 <div class="music-box">
-<p>♫ Nossa música especial</p>
-<iframe id="player" class="music-player"
-allow="autoplay; encrypted-media"
-title="Nossa música">
-</iframe>
-<div class="music-status">♪ Para nós dois, meu amor 💗</div>
+
+<div class="music-title">♫ Nossa música especial</div>
+
+<p>Essa é para nós dois, meu amor 💗</p>
+
+<button class="play-button" onclick="alternarMusica(this)">
+▶
+</button>
+
+<div class="music-status">Toque para ouvir 💗</div>
+
 </div>
 
 <p>
@@ -281,87 +325,123 @@ FIM AMOR DO SEU URSINHO DELICIOSO TODO SEU KKKKKK 💗🧸
 
 <script>
 
-// IDENTIFICAÇÃO DAS MÚSICAS
+// MÚSICAS
 const musicas = {
- minha: "GX8Hg6kWQYI",
- dela: "obSQNLa1LxM",
- casal: "casdq7FlO4g"
+ minha:"GX8Hg6kWQYI",
+ dela:"obSQNLa1LxM",
+ casal:"casdq7FlO4g"
 };
 
 // PLAYER ATUAL
-let playerAtual = null;
+let playerAtual=null;
+let secaoAtual="";
 
-
-// PARAR A MÚSICA ANTERIOR
-function pararMusica(){
-
- if(playerAtual){
-  playerAtual.src = "about:blank";
-  playerAtual.remove();
-  playerAtual = null;
- }
-
-}
-
-
-// INICIAR A NOVA MÚSICA
-function tocarMusica(video){
+// CRIA PLAYER DO YOUTUBE
+function criarPlayer(video){
 
  pararMusica();
 
- const iframe = document.createElement("iframe");
+ let iframe=document.createElement("iframe");
 
- iframe.className = "music-player";
+ iframe.src=
+ "https://www.youtube-nocookie.com/embed/"+video+
+ "?autoplay=1"+
+ "&controls=0"+
+ "&playsinline=1"+
+ "&disablekb=1"+
+ "&fs=0"+
+ "&rel=0";
 
- iframe.allow = "autoplay; encrypted-media";
+ iframe.allow="autoplay; encrypted-media";
+ iframe.style.width="1px";
+ iframe.style.height="1px";
+ iframe.style.position="absolute";
+ iframe.style.opacity="0";
+ iframe.style.pointerEvents="none";
 
- iframe.title = "Música especial";
+ document.body.appendChild(iframe);
 
- iframe.src =
- "https://www.youtube-nocookie.com/embed/" +
- video +
- "?autoplay=1" +
- "&controls=0" +
- "&playsinline=1" +
- "&disablekb=1" +
- "&fs=0" +
- "&rel=0" +
- "&modestbranding=1";
+ playerAtual=iframe;
 
- const caixas = document.querySelectorAll(".music-box");
+}
 
- let secaoAtual = document.querySelector(
- "section:not(.hidden) .music-box"
- );
+// PARAR MÚSICA
+function pararMusica(){
 
- if(secaoAtual){
+ if(playerAtual){
+  playerAtual.src="about:blank";
+  playerAtual.remove();
+  playerAtual=null;
+ }
 
-  secaoAtual.querySelector(".music-player")
-   .replaceWith(iframe);
+}
 
-  playerAtual = iframe;
+// PLAY E PAUSE PERSONALIZADO
+function alternarMusica(botao){
+
+ const status=botao.parentElement.querySelector(".music-status");
+
+ if(botao.dataset.playing==="true"){
+
+  pararMusica();
+
+  botao.innerHTML="▶";
+  botao.dataset.playing="false";
+
+  status.innerText="Música pausada";
+
+ }else{
+
+  criarPlayer(musicas[secaoAtual]);
+
+  botao.innerHTML="Ⅱ";
+  botao.dataset.playing="true";
+
+  status.innerText="Tocando agora 💗";
 
  }
 
 }
 
+// INICIAR SEÇÃO
+function iniciarMusica(id){
+
+ secaoAtual=id;
+
+ document.querySelectorAll(".play-button").forEach(botao=>{
+  botao.innerHTML="▶";
+  botao.dataset.playing="false";
+  botao.parentElement.querySelector(".music-status").innerText="Toque para ouvir 💗";
+ });
+
+ criarPlayer(musicas[id]);
+
+ const secao=document.getElementById(id);
+ const botao=secao.querySelector(".play-button");
+
+ botao.innerHTML="Ⅱ";
+ botao.dataset.playing="true";
+
+ botao.parentElement.querySelector(".music-status").innerText="Tocando agora 💗";
+
+}
 
 // ABRAÇO DO URSINHO
 function abracar(){
 
- const esquerdo = document.getElementById("bracoEsquerdo");
- const direito = document.getElementById("bracoDireito");
+ const esquerdo=document.getElementById("bracoEsquerdo");
+ const direito=document.getElementById("bracoDireito");
 
- esquerdo.style.transition = "1s";
- direito.style.transition = "1s";
+ esquerdo.style.transition="1s";
+ direito.style.transition="1s";
 
- esquerdo.style.transformOrigin = "center";
- direito.style.transformOrigin = "center";
+ esquerdo.style.transformOrigin="center";
+ direito.style.transformOrigin="center";
 
- esquerdo.style.transform = "translateX(65px) rotate(-35deg)";
- direito.style.transform = "translateX(-65px) rotate(35deg)";
+ esquerdo.style.transform="translateX(65px) rotate(-35deg)";
+ direito.style.transform="translateX(-65px) rotate(35deg)";
 
- document.getElementById("fala").innerText =
+ document.getElementById("fala").innerText=
  "Sou Dimitri, seu ursinho! 🧸💗";
 
  if(navigator.vibrate){
@@ -370,47 +450,36 @@ function abracar(){
 
  if("speechSynthesis" in window){
 
-  let voz = new SpeechSynthesisUtterance(
+  let voz=new SpeechSynthesisUtterance(
    "Sou Dimitri, seu ursinho!"
   );
 
-  voz.lang = "pt-BR";
-  voz.rate = 0.9;
-
+  voz.lang="pt-BR";
+  voz.rate=.9;
   speechSynthesis.speak(voz);
+
  }
 
- // PRIMEIRA MÚSICA COMEÇA APÓS O CLIQUE
- tocarMusica(musicas.minha);
-
- setTimeout(function(){
-  irPara("minha",false);
+ setTimeout(()=>{
+  irPara("minha");
  },1800);
 
 }
 
-
-// TROCAR DE PARTE E DE MÚSICA
-function irPara(id, trocarMusica = true){
+// TROCAR DE PARTE
+function irPara(id){
 
  pararMusica();
 
- document.querySelectorAll("section").forEach(function(secao){
+ document.querySelectorAll("section").forEach(secao=>{
   secao.classList.add("hidden");
  });
 
- const destino = document.getElementById(id);
+ document.getElementById(id).classList.remove("hidden");
 
- destino.classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
 
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
-
- if(trocarMusica && musicas[id]){
-  tocarMusica(musicas[id]);
- }
+ iniciarMusica(id);
 
 }
 
