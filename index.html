@@ -8,6 +8,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Georgia,serif;
@@ -15,6 +16,7 @@ body{
  text-align:center;
  background:#111b50;
 }
+
 section{
  min-height:100vh;
  padding:35px 20px;
@@ -23,6 +25,7 @@ section{
  align-items:center;
  justify-content:center;
 }
+
 .hidden{display:none!important}
 
 button{
@@ -36,8 +39,11 @@ button{
  cursor:pointer;
  margin-top:25px;
  box-shadow:0 5px 20px #0003;
+ transition:.3s;
 }
+
 button:hover{transform:scale(1.05)}
+
 img{
  width:min(90%,400px);
  height:380px;
@@ -46,28 +52,79 @@ img{
  border:4px solid white;
  box-shadow:0 8px 30px #0005;
 }
+
 h1{font-size:clamp(28px,5vw,43px)}
+
 p{
  max-width:800px;
  font-size:19px;
  line-height:1.7;
  white-space:pre-line;
 }
+
 #inicio{
  background:radial-gradient(circle,#344c9c,#090f30);
 }
+
 #inicio svg{width:min(90%,400px)}
-#minha{background:linear-gradient(135deg,#f59aca,#243d8d)}
-#dela{background:linear-gradient(135deg,#f8a6d1,#263c83)}
+
+#minha{
+ background:linear-gradient(135deg,#f59aca,#243d8d);
+}
+
+#dela{
+ background:linear-gradient(135deg,#f8a6d1,#263c83);
+}
+
 #casal{
  background:radial-gradient(circle,#a64c92,#38235f,#101846);
 }
-.music{
- width:min(100%,400px);
- height:80px;
+
+.music-box{
+ width:min(100%,360px);
+ margin:20px auto;
+ padding:15px;
+ background:#ffffff25;
+ border:1px solid #ffffff55;
+ border-radius:20px;
+ backdrop-filter:blur(8px);
+}
+
+.music-box p{
+ font-size:15px;
+ margin:0 0 10px;
+}
+
+.music-player{
+ width:100%;
+ height:200px;
  border:0;
- margin:20px 0;
  border-radius:15px;
+ pointer-events:none;
+ background:#111;
+}
+
+.music-status{
+ font:13px Arial,sans-serif;
+ color:#fff;
+ margin-top:8px;
+}
+
+.next-button{
+ background:#fff0f8;
+ color:#a52e70;
+}
+
+.green{
+ background:#39d879;
+ color:#07502b;
+}
+
+@media(max-width:600px){
+ section{padding:25px 15px}
+ img{height:320px}
+ p{font-size:17px}
+ h1{font-size:30px}
 }
 </style>
 </head>
@@ -76,76 +133,109 @@ p{
 
 <!-- ABERTURA -->
 <section id="inicio">
+
 <h1>Um abraço para você, meu amor 💗</h1>
+
 <p>Tem um ursinho querendo te encontrar...</p>
 
 <button id="urso" onclick="abracar()"
 style="background:none;box-shadow:none;padding:0">
 
 <svg id="bear" viewBox="0 0 400 400">
+
 <ellipse cx="200" cy="350" rx="120" ry="20" fill="#0004"/>
+
 <circle cx="100" cy="85" r="48" fill="#bd8056"/>
 <circle cx="300" cy="85" r="48" fill="#bd8056"/>
+
 <circle cx="100" cy="85" r="25" fill="#edc2aa"/>
 <circle cx="300" cy="85" r="25" fill="#edc2aa"/>
 
 <ellipse cx="200" cy="260" rx="125" ry="125" fill="#bd8056"/>
 <ellipse cx="200" cy="280" rx="75" ry="80" fill="#f1d4b8"/>
 
-<g id="arms">
+<g id="bracoEsquerdo">
 <ellipse cx="65" cy="245" rx="42" ry="90"
 transform="rotate(35 65 245)" fill="#bd8056"/>
+</g>
+
+<g id="bracoDireito">
 <ellipse cx="335" cy="245" rx="42" ry="90"
 transform="rotate(-35 335 245)" fill="#bd8056"/>
 </g>
 
 <circle cx="200" cy="155" r="105" fill="#bd8056"/>
+
 <ellipse cx="200" cy="190" rx="65" ry="45" fill="#f1d4b8"/>
 <ellipse cx="200" cy="180" rx="18" ry="13" fill="#40251e"/>
+
 <ellipse cx="165" cy="145" rx="8" ry="12" fill="#241817"/>
 <ellipse cx="235" cy="145" rx="8" ry="12" fill="#241817"/>
+
 <path d="M180 210 Q200 230 220 210"
 fill="none" stroke="#704136" stroke-width="5"/>
 
-<!-- LACINHO ROSA NO PESCOÇO -->
+<!-- LACINHO ROSA -->
 <path d="M190 245 Q140 210 150 260 Q165 280 195 255Z"
 fill="#ff83c2" stroke="white" stroke-width="3"/>
+
 <path d="M210 245 Q260 210 250 260 Q235 280 205 255Z"
 fill="#ff83c2" stroke="white" stroke-width="3"/>
+
 <circle cx="200" cy="252" r="12" fill="#ffb4dc"/>
+
 </svg>
 </button>
 
 <h2 id="fala"></h2>
+
 <p>Clique no ursinho para receber um abraço 🧸</p>
+
 </section>
+
 
 <!-- MINHA PARTE -->
 <section id="minha" class="hidden">
+
 <h1>Primeiro, um pouquinho de mim 💙</h1>
 
 <img src="foto_luiz.jpg" alt="Luiz">
 
-<iframe class="music" id="musica1"
-allow="autoplay; encrypted-media"></iframe>
+<div class="music-box">
+<p>♫ Nossa primeira música</p>
+<iframe id="player" class="music-player"
+allow="autoplay; encrypted-media"
+title="Música do Luiz">
+</iframe>
+<div class="music-status">♪ Tocando para você, amor 💗</div>
+</div>
 
 <p>
 Essa era a musica que basicamente eu vivia, antes de você aparecer, ouvia todos os dias na solidão sem amigos e confiança e verdadeiramente so fazia ficar sozinho mesmo e até que gostava mas sabia que faltava o AMOR DA MINHA VIDA APARECER, bom, kkkkkk, um belo dia ela apareceu
 </p>
 
-<button onclick="irPara('dela')">
+<button class="next-button" onclick="irPara('dela')">
 Agora quero conhecer a próxima parte 💗
 </button>
+
 </section>
+
 
 <!-- PARTE DELA -->
 <section id="dela" class="hidden">
+
 <h1>E então apareceu ela... 💗</h1>
 
 <img src="foto_maria.jpg" alt="Maria">
 
-<iframe class="music" id="musica2"
-allow="autoplay; encrypted-media"></iframe>
+<div class="music-box">
+<p>♫ Agora a música é sua, minha princesa</p>
+<iframe id="player" class="music-player"
+allow="autoplay; encrypted-media"
+title="Música da Maria">
+</iframe>
+<div class="music-status">♪ Essa é para você, minha dengosa 💕</div>
+</div>
 
 <p>
 E botou pra lenhar na minha vida, mandando em tudo tendeu, fazendo eu feliz apenas no olhar, me acalmando apenas no falar e no olhar penetrante. falando de um jeito que kkkkkk sempre me vence mesmo, com uma voz doce e maravilhosa, com um jeito espetacular de mulher posturada e responsavel, tão saborosa, linda, perfeita, atraente de mais e fofinha que nem uma ovelha não melhor que nem uma gatinha branca de lacinho rosa do jeito que eu gosto me deixando piradão, apesar que as vezes ne é uma raposa assim e outras vezes uma loba bem saborosa brava ou estressada sua boca me chamando kakakakak. sua boca linda e macia e carnuda que eu fico olhando e querendo saborear kakakaakaka.
@@ -153,69 +243,177 @@ E botou pra lenhar na minha vida, mandando em tudo tendeu, fazendo eu feliz apen
 Mas falando serio,você foi a melhor coisa que me aconteceu serio mesmo, foi uma das coisas que esse ano fez ser melhor so com apenas ter você aqui comigo, uma mulherona mesmo serio, todo respeito mesmo amor as vezes sei que você pensa "ah mas eu to feia" mas ser sincero nunca te vi feia. Sempre te vi linda, perfeita, maravilhosa e todo respeito GOSTOSA mesmo e muito, agradeço a Deus por ser completa, as vezes acho assim que quem perdeu você se fuderam pq eu peguei você e fica pra mim só ninguém tasca kakakakakakaka. apenas MINHA TODA MINHAAAAAAAA. TE AMO AMOOOOOOOR CURTA A MUSICA
 </p>
 
-<h2>MATE SUA CURIOSIDADE AMOR 👀</h2>
+<h2>MATE SUA CURIOSIDADE AMOR 👀💗</h2>
 
-<button onclick="irPara('casal')">
+<button class="green" onclick="irPara('casal')">
 Vamos lá, sapeca 💚
 </button>
+
 </section>
+
 
 <!-- NOSSA PARTE -->
 <section id="casal" class="hidden">
+
 <h1>Agora, nós dois! 💗</h1>
 
 <img src="foto_casal.jpg" alt="Luiz e Maria">
 
-<iframe class="music" id="musica3"
-allow="autoplay; encrypted-media"></iframe>
+<div class="music-box">
+<p>♫ Nossa música especial</p>
+<iframe id="player" class="music-player"
+allow="autoplay; encrypted-media"
+title="Nossa música">
+</iframe>
+<div class="music-status">♪ Para nós dois, meu amor 💗</div>
+</div>
 
 <p>
 Para finalizar, devo falar que somos bonitos juntos. uma namorada dos meus sonhos em que também acordo e pedi a DEUS "Deus por favor, faz com que apareça a mulher certa pra mim e quando for a mulher certa que o senhor me manda um sinal seja uma vontade forte de chegar e falar com ela" e assim DEUS realizou meu sonho e minha oração foi respondida em 16|12|2026 e até então se tornamos um casal mais lindo e perfeito, e hoje levo na risca meu relacionamento com minha namorada mais perfeita e completa deste mundo, onde eu nem sei viver sem e nem vou querer outra a não ser você vida. Hoje e sempre TE AMAREI PRO RESTO DA MINHA VIDA MINHA DENGOSA
 </p>
 
-<h2>FIM AMOR DO SEU URSINHO DELICIOSO TODO SEU KKKKKK 💗🧸</h2>
+<h2>
+FIM AMOR DO SEU URSINHO DELICIOSO TODO SEU KKKKKK 💗🧸
+</h2>
+
 </section>
 
+
 <script>
+
+// IDENTIFICAÇÃO DAS MÚSICAS
+const musicas = {
+ minha: "GX8Hg6kWQYI",
+ dela: "obSQNLa1LxM",
+ casal: "casdq7FlO4g"
+};
+
+// PLAYER ATUAL
+let playerAtual = null;
+
+
+// PARAR A MÚSICA ANTERIOR
+function pararMusica(){
+
+ if(playerAtual){
+  playerAtual.src = "about:blank";
+  playerAtual.remove();
+  playerAtual = null;
+ }
+
+}
+
+
+// INICIAR A NOVA MÚSICA
+function tocarMusica(video){
+
+ pararMusica();
+
+ const iframe = document.createElement("iframe");
+
+ iframe.className = "music-player";
+
+ iframe.allow = "autoplay; encrypted-media";
+
+ iframe.title = "Música especial";
+
+ iframe.src =
+ "https://www.youtube-nocookie.com/embed/" +
+ video +
+ "?autoplay=1" +
+ "&controls=0" +
+ "&playsinline=1" +
+ "&disablekb=1" +
+ "&fs=0" +
+ "&rel=0" +
+ "&modestbranding=1";
+
+ const caixas = document.querySelectorAll(".music-box");
+
+ let secaoAtual = document.querySelector(
+ "section:not(.hidden) .music-box"
+ );
+
+ if(secaoAtual){
+
+  secaoAtual.querySelector(".music-player")
+   .replaceWith(iframe);
+
+  playerAtual = iframe;
+
+ }
+
+}
+
+
+// ABRAÇO DO URSINHO
 function abracar(){
- document.getElementById("arms").style.transform="scale(0.5)";
- document.getElementById("arms").style.transformOrigin="center";
- document.getElementById("arms").style.transition="1s";
- document.getElementById("fala").innerText=
+
+ const esquerdo = document.getElementById("bracoEsquerdo");
+ const direito = document.getElementById("bracoDireito");
+
+ esquerdo.style.transition = "1s";
+ direito.style.transition = "1s";
+
+ esquerdo.style.transformOrigin = "center";
+ direito.style.transformOrigin = "center";
+
+ esquerdo.style.transform = "translateX(65px) rotate(-35deg)";
+ direito.style.transform = "translateX(-65px) rotate(35deg)";
+
+ document.getElementById("fala").innerText =
  "Sou Dimitri, seu ursinho! 🧸💗";
 
- if(navigator.vibrate) navigator.vibrate([150,80,200]);
+ if(navigator.vibrate){
+  navigator.vibrate([150,80,200]);
+ }
 
  if("speechSynthesis" in window){
-  let voz=new SpeechSynthesisUtterance(
+
+  let voz = new SpeechSynthesisUtterance(
    "Sou Dimitri, seu ursinho!"
   );
-  voz.lang="pt-BR";
+
+  voz.lang = "pt-BR";
+  voz.rate = 0.9;
+
   speechSynthesis.speak(voz);
  }
 
- setTimeout(()=>{
-  irPara("minha");
-  tocar("musica1","GX8Hg6kWQYI");
+ // PRIMEIRA MÚSICA COMEÇA APÓS O CLIQUE
+ tocarMusica(musicas.minha);
+
+ setTimeout(function(){
+  irPara("minha",false);
  },1800);
+
 }
 
-function irPara(id){
- document.querySelectorAll("section").forEach(s=>{
-  s.classList.add("hidden");
+
+// TROCAR DE PARTE E DE MÚSICA
+function irPara(id, trocarMusica = true){
+
+ pararMusica();
+
+ document.querySelectorAll("section").forEach(function(secao){
+  secao.classList.add("hidden");
  });
- document.getElementById(id).classList.remove("hidden");
- window.scrollTo(0,0);
 
- if(id==="dela") tocar("musica2","obSQNLa1LxM");
- if(id==="casal") tocar("musica3","casdq7FlO4g");
+ const destino = document.getElementById(id);
+
+ destino.classList.remove("hidden");
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
+
+ if(trocarMusica && musicas[id]){
+  tocarMusica(musicas[id]);
+ }
+
 }
 
-function tocar(id,video){
- document.getElementById(id).src=
- "https://www.youtube-nocookie.com/embed/"+video+
- "?autoplay=1&rel=0&playsinline=1";
-}
 </script>
 
 </body>
